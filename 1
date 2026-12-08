@@ -1,0 +1,75 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Movie {
+private:
+    string Title;
+    int Year;
+    string Ganre;
+    string Editor;
+
+public:
+    void input() {
+        cout << "Enter title: ";
+        getline(cin >> ws, Title);
+
+        cout << "Enter year: ";
+        cin >> Year;
+
+        cout << "Enter genre: ";
+        getline(cin >> ws, Ganre);
+
+        cout << "Enter director surname: ";
+        getline(cin >> ws, Editor);
+    }
+
+    void output() {
+        cout << "Title: " << Title << endl;
+        cout << "Year: " << Year << endl;
+        cout << "Genre: " << Ganre << endl;
+        cout << "Director: " << Editor << endl;
+    }
+
+    string getEditor() {
+        return Editor;
+    }
+};
+
+int main() {
+    int n;
+    cout << "Enter number of movies: ";
+    cin >> n;
+
+    if (n <= 0)
+        return 0;
+
+    Movie* MovieCollection = new Movie[n];
+
+    for (int i = 0; i < n; i++) {
+        cout << "\nMovie " << i + 1 << endl;
+        MovieCollection[i].input();
+    }
+
+    string surname;
+    cout << "\nEnter director surname: ";
+    getline(cin >> ws, surname);
+
+    bool found = false;
+
+    for (int i = 0; i < n; i++) {
+        if (MovieCollection[i].getEditor() == surname) {
+            MovieCollection[i].output();
+            cout << endl;
+            found = true;
+        }
+    }
+
+    if (!found)
+        cout << "Movies not found" << endl;
+
+    delete[] MovieCollection;
+
+    return 0;
+}
